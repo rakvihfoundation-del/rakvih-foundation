@@ -94,23 +94,96 @@ async function getGallery(): Promise<GalleryItem[]> {
 
 const ngoSchema = {
   "@context": "https://schema.org",
-  "@type": "NGO",
-  name: "RAKVIH Foundation",
-  url: "https://www.rakvihfoundation.org.in/foundation",
-  logo: "https://www.rakvihfoundation.org.in/rakvih-foundation.png",
-  description:
-    "RAKVIH Foundation is a transparent NGO in Bengaluru delivering meals, education, child welfare, animal welfare, and healthcare item-by-item.",
-  email: "rakvihfoundation@gmail.com",
-  telephone: "+91-82963-92047",
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: "Yelahanka",
-    addressLocality: "Bangalore",
-    addressRegion: "Karnataka",
-    postalCode: "560064",
-    addressCountry: "IN",
-  },
-  areaServed: "IN",
+  "@graph": [
+    {
+      "@type": "NGO",
+      name: "RAKVIH Foundation",
+      url: "https://www.rakvihfoundation.org.in/foundation",
+      logo: "https://www.rakvihfoundation.org.in/rakvih-foundation.png",
+      description:
+        "RAKVIH Foundation is a transparent NGO in Bengaluru delivering meals, education, child welfare, animal welfare, and healthcare item-by-item.",
+      email: "rakvihfoundation@gmail.com",
+      telephone: "+91-82963-92047",
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "Yelahanka",
+        addressLocality: "Bangalore",
+        addressRegion: "Karnataka",
+        postalCode: "560064",
+        addressCountry: "IN",
+      },
+      areaServed: "IN",
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: [
+        {
+          "@type": "Question",
+          name: "Who is RAKVIH Foundation?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "RAKVIH Foundation is a social-impact organisation committed to creating meaningful change through initiatives focused on food support, education, child welfare, animal care, healthcare and community development.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "What causes does RAKVIH Foundation support?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Our focus areas include food and hunger relief, education, child and vulnerable community support, animal welfare, healthcare and community development.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "How can I support RAKVIH Foundation?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "You can support us by donating, volunteering, partnering with us, contributing your skills or helping us spread awareness about our work.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "How can I become a volunteer?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "You can register your interest through our volunteer form. Our team will connect with you regarding available opportunities.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "Can companies partner with RAKVIH Foundation?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Yes. Organisations and CSR teams can partner with us to support eligible community initiatives.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "How do I know how my support creates impact?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "We believe in transparency and aim to document our initiatives through photographs, videos, updates and impact communication wherever appropriate.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "Can I support a specific cause?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Yes. Where specific campaigns or causes are available, you can choose the initiative you would like to support.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "How can I contact RAKVIH Foundation?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "You can contact our team through the Contact Us page, email at rakvihfoundation@gmail.com, or call us at 82963 92047.",
+          },
+        },
+      ],
+    },
+  ],
 };
 
 export default async function HomePage() {

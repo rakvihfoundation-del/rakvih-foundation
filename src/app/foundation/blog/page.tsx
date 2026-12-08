@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { 
-  Heart, 
-  Calendar, 
-  Clock, 
-  ShieldCheck, 
-  Camera, 
-  Building2, 
-  FileText 
+import {
+  Heart,
+  Calendar,
+  Clock,
+  ShieldCheck,
+  Camera,
+  Building2,
+  FileText,
+  ArrowRight,
 } from "lucide-react";
+import { foundationPosts } from "./posts";
 
 export const metadata: Metadata = {
   title: "Transparency & Impact Stories Blog",
@@ -48,52 +50,12 @@ export const metadata: Metadata = {
   },
 };
 
-const foundationPosts = [
-  {
-    id: 1,
-    title: "Where Does Your Donation Really Go? A Transparent Breakdown",
-    slug: "where-does-your-donation-really-go-transparent-breakdown",
-    category: "Financial Transparency",
-    readTime: "5 min read",
-    date: "August 2026",
-    tagIcon: ShieldCheck,
-    excerpt:
-      "Most non-profits pool funds into vague administrative buckets. Here is an open audit of how every ₹90 donated to RAKVIH is mapped directly to grains, vegetables, packing, and on-ground logistics.",
-  },
-  {
-    id: 2,
-    title: "How CSR Budgets Can Achieve Item-Level Impact Reporting",
-    slug: "how-csr-budgets-achieve-item-level-impact-reporting",
-    category: "Corporate Partnerships",
-    readTime: "6 min read",
-    date: "August 2026",
-    tagIcon: Building2,
-    excerpt:
-      "Why Fortune 500 CSR teams are moving away from year-end summary PDF reports toward real-time verifiable photographic ledger systems.",
-  },
-  {
-    id: 3,
-    title: "5 Ways to Support Child Education in Bengaluru This Year",
-    slug: "5-ways-to-support-child-education-bengaluru",
-    category: "Education Outreach",
-    readTime: "4 min read",
-    date: "July 2026",
-    tagIcon: FileText,
-    excerpt:
-      "From notebook kit sponsorships and weekend tutoring to digital literacy bootcamps—practical pathways for individuals and corporate teams to help underprivileged children.",
-  },
-  {
-    id: 4,
-    title: "Inside a RAKVIH Foundation Meal Drive: Photo Story",
-    slug: "inside-rakvih-foundation-meal-drive-photo-story",
-    category: "Field Dispatches",
-    readTime: "4 min read",
-    date: "July 2026",
-    tagIcon: Camera,
-    excerpt:
-      "A complete behind-the-scenes visual journey: from morning food preparation and hygiene checks to distribution across 3 urban shelter zones in Bengaluru.",
-  },
-];
+const iconByCategory: Record<string, typeof ShieldCheck> = {
+  "Financial Transparency": ShieldCheck,
+  "Corporate Partnerships": Building2,
+  "Education Outreach": FileText,
+  "Field Dispatches": Camera,
+};
 
 export default function FoundationBlogPage() {
   return (
@@ -105,7 +67,7 @@ export default function FoundationBlogPage() {
 
         <div className="relative mx-auto max-w-4xl px-6 text-center">
           <span className="inline-flex items-center gap-2 rounded-full border border-[#FFC107]/30 bg-[#FFC107]/10 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-[#FFC107]">
-            Blogs 
+            Blogs
           </span>
 
           <h1 className="mt-2.5 text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl">
@@ -122,10 +84,11 @@ export default function FoundationBlogPage() {
       <section className="mx-auto max-w-6xl px-6 pt-6 pb-12 sm:pt-8 sm:pb-16">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
           {foundationPosts.map((post) => {
-            const Icon = post.tagIcon;
+            const Icon = iconByCategory[post.category] ?? FileText;
             return (
-              <article
+              <Link
                 key={post.id}
+                href={`/foundation/blog/${post.slug}`}
                 className="group flex flex-col justify-between rounded-3xl border border-slate-200 bg-white p-8 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#798321]/40 hover:shadow-xl dark:border-zinc-800 dark:bg-zinc-900"
               >
                 <div>
@@ -138,7 +101,7 @@ export default function FoundationBlogPage() {
                     </span>
                   </div>
 
-                  <h2 className="mt-5 text-xl font-bold leading-snug text-[#1C2410] transition-colors dark:text-white">
+                  <h2 className="mt-5 text-xl font-bold leading-snug text-[#1C2410] transition-colors group-hover:text-[#798321] dark:text-white dark:group-hover:text-[#FFC107]">
                     {post.title}
                   </h2>
 
@@ -151,8 +114,11 @@ export default function FoundationBlogPage() {
                   <span className="flex items-center gap-1 text-slate-400">
                     <Calendar size={12} /> {post.date}
                   </span>
+                  <span className="inline-flex items-center gap-1 font-bold text-[#798321] dark:text-[#FFC107]">
+                    Read article <ArrowRight size={13} />
+                  </span>
                 </div>
-              </article>
+              </Link>
             );
           })}
         </div>

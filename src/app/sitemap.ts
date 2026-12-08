@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { foundationPosts } from "./foundation/blog/posts";
 
 const BASE_URL = "https://www.rakvihfoundation.org.in";
 
@@ -24,10 +25,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/foundation/terms", changeFrequency: "yearly", priority: 0.3 },
   ];
 
-  return foundationRoutes.map((route) => ({
-    url: `${BASE_URL}${route.path}`,
+  const blogArticleRoutes = foundationPosts.map((post) => ({
+    url: `${BASE_URL}/foundation/blog/${post.slug}`,
     lastModified: now,
-    changeFrequency: route.changeFrequency,
-    priority: route.priority,
+    changeFrequency: "monthly" as const,
+    priority: 0.65,
   }));
+
+  return [
+    ...foundationRoutes.map((route) => ({
+      url: `${BASE_URL}${route.path}`,
+      lastModified: now,
+      changeFrequency: route.changeFrequency,
+      priority: route.priority,
+    })),
+    ...blogArticleRoutes,
+  ];
 }
