@@ -17,9 +17,26 @@ const body = Manrope({
 });
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | Rakvih Foundation",
+  title: "Privacy Policy",
   description:
-    "How Rakvih Foundation collects, uses, and protects your personal information.",
+    "How RAKVIH Foundation collects, uses, and protects your personal information.",
+  alternates: {
+    canonical: "/foundation/privacy-policy",
+  },
+  openGraph: {
+    title: "Privacy Policy | RAKVIH Foundation",
+    description:
+      "How RAKVIH Foundation collects, uses, and protects your personal information.",
+    url: "/foundation/privacy-policy",
+    images: [
+      {
+        url: "/rakvih-foundation.png",
+        width: 1200,
+        height: 630,
+        alt: "RAKVIH Foundation Privacy Policy",
+      },
+    ],
+  },
 };
 
 const sections = [

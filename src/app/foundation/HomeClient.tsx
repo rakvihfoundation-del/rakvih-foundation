@@ -478,7 +478,7 @@ export default function HomeClient({ causes, gallery }: Props) {
             className="relative w-full aspect-[4/3] overflow-hidden rounded-3xl shadow-xl"
           >
             <Image
-              src="/banner9.png"
+              src="/banner9.jpg"
               alt="Rakvih Foundation volunteers in action"
               fill
               sizes="(max-width: 1024px) 100vw, 50vw"

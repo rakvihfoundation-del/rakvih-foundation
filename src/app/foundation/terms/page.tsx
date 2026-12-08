@@ -16,9 +16,26 @@ const body = Manrope({
 });
 
 export const metadata: Metadata = {
-  title: "Terms & Conditions | Rakvih Foundation",
+  title: "Terms & Conditions",
   description:
-    "Terms and conditions governing the use of Rakvih Foundation's website and donation services.",
+    "Terms and conditions governing the use of RAKVIH Foundation's website and donation services.",
+  alternates: {
+    canonical: "/foundation/terms",
+  },
+  openGraph: {
+    title: "Terms & Conditions | RAKVIH Foundation",
+    description:
+      "Terms and conditions governing the use of RAKVIH Foundation's website and donation services.",
+    url: "/foundation/terms",
+    images: [
+      {
+        url: "/rakvih-foundation.png",
+        width: 1200,
+        height: 630,
+        alt: "RAKVIH Foundation Terms & Conditions",
+      },
+    ],
+  },
 };
 
 const sections = [

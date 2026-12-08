@@ -11,8 +11,9 @@ import {
 } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Transparency & Impact Stories Blog | RAKVIH Foundation",
-  description: "Read transparent breakdown reports, CSR item-level case studies, child education stories, and photo dispatches from RAKVIH Foundation drives in Bengaluru.",
+  title: "Transparency & Impact Stories Blog",
+  description:
+    "Read transparent breakdown reports, CSR item-level case studies, child education stories, and photo dispatches from RAKVIH Foundation drives in Bengaluru.",
   keywords: [
     "NGO transparency blog",
     "CSR item level reporting Bangalore",
@@ -21,6 +22,30 @@ export const metadata: Metadata = {
     "80G tax benefit donation guide",
     "RAKVIH Foundation blog",
   ],
+  alternates: {
+    canonical: "/foundation/blog",
+  },
+  openGraph: {
+    title: "Transparency & Impact Stories Blog | RAKVIH Foundation",
+    description:
+      "Read transparent breakdown reports, CSR item-level case studies, child education stories, and photo dispatches from RAKVIH Foundation drives in Bengaluru.",
+    url: "/foundation/blog",
+    images: [
+      {
+        url: "/rakvih-foundation.png",
+        width: 1200,
+        height: 630,
+        alt: "RAKVIH Foundation Blog",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Transparency & Impact Stories Blog | RAKVIH Foundation",
+    description:
+      "Transparent breakdown reports, CSR case studies, and field dispatches from Bengaluru.",
+    images: ["/rakvih-foundation.png"],
+  },
 };
 
 const foundationPosts = [
