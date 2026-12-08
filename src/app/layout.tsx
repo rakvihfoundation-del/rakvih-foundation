@@ -17,13 +17,22 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "RAKVIH Foundation",
-  description: "Internship Portal",
+  metadataBase: new URL("https://www.rakvihfoundation.org.in"),
+  title: {
+    default: "RAKVIH Foundation",
+    template: "%s | RAKVIH Foundation",
+  },
+  description:
+    "RAKVIH Foundation — transparent NGO in Bengaluru supporting meals, education, healthcare, and community welfare.",
   icons: {
     icon: "/images/rakvih-fav.png",
     apple: "/images/rakvih-fav.png",
   },
+  verification: {
+    google: "kQV3NshRto31U7K766QJlho4Ck65xhPxpCSrgP2twrU",
+  },
 };
+
 
 export const viewport: Viewport = {
   themeColor: [
